@@ -1,27 +1,24 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import SkeletonBlock from './SkeletonBlock.vue'
 
-const meta = {
+const meta = preview.meta({
   component: SkeletonBlock,
   tags: ['autodocs'],
-} satisfies Meta<typeof SkeletonBlock>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /**
  * Block-level loading placeholder. Size it with the surrounding layout —
  * here a fixed width and height stand in for a card.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: () => ({
     components: { SkeletonBlock },
     template: '<SkeletonBlock class="w-64 h-4" />',
   }),
-}
+})
 
 /** Stacked placeholders standing in for a list of items. */
-export const List: Story = {
+export const List = meta.story({
   render: () => ({
     components: { SkeletonBlock },
     template: `
@@ -32,4 +29,4 @@ export const List: Story = {
       </div>
     `,
   }),
-}
+})

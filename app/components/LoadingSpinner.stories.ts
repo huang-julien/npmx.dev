@@ -1,20 +1,17 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import LoadingSpinner from './LoadingSpinner.vue'
 
-const meta = {
+const meta = preview.meta({
   component: LoadingSpinner,
   tags: ['autodocs'],
-} satisfies Meta<typeof LoadingSpinner>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Falls back to the localised "Loading…" label when no text is given. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** Custom label alongside the spinner. */
-export const WithText: Story = {
+export const WithText = meta.story({
   args: {
     text: 'Fetching package metadata…',
   },
-}
+})

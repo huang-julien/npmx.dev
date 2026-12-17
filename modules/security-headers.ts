@@ -21,7 +21,7 @@ import { TRUSTED_IMAGE_DOMAINS } from '#server/utils/image-proxy'
  * - Vue uses inline styles for :style bindings and scoped CSS
  */
 export default defineNuxtModule({
-  meta: { name: 'security-headers' },
+  meta: { name: 'security-headers', storybook: false },
   setup() {
     const nuxt = useNuxt()
     const devtools = nuxt.options.devtools

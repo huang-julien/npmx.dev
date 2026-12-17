@@ -1,31 +1,28 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import ProvenanceBadge from './ProvenanceBadge.vue'
 
-const meta = {
+const meta = preview.meta({
   component: ProvenanceBadge,
   tags: ['autodocs'],
   args: {
     packageName: 'example-package',
     version: '1.0.0',
   },
-} satisfies Meta<typeof ProvenanceBadge>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Links to the npm provenance page when a package name and version are given. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** Icon-only variant for tight spaces. */
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     compact: true,
   },
-}
+})
 
 /** Rendered as static text (no link) when `linked` is false. */
-export const NotLinked: Story = {
+export const NotLinked = meta.story({
   args: {
     linked: false,
   },
-}
+})

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import { fn } from 'storybook/test'
 import CopyToClipboardButton from './CopyToClipboardButton.vue'
 
-const meta = {
+const meta = preview.meta({
   component: CopyToClipboardButton,
   tags: ['autodocs'],
   args: {
@@ -20,28 +20,25 @@ const meta = {
       </CopyToClipboardButton>
     `,
   }),
-} satisfies Meta<typeof CopyToClipboardButton>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /**
  * The copy button is visually hidden until you hover (or focus) the wrapped
  * content, then slides in beneath it. Hover the code below to reveal it.
  */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** The "copied" confirmation state, shown after a successful copy. */
-export const Copied: Story = {
+export const Copied = meta.story({
   args: {
     copied: true,
   },
-}
+})
 
 /** Custom labels for both the idle and copied states. */
-export const CustomLabels: Story = {
+export const CustomLabels = meta.story({
   args: {
     copyText: 'Copy command',
     copiedText: 'Copied!',
   },
-}
+})

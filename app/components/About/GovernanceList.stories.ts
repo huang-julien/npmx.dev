@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import type { GitHubContributor } from '~~/server/api/contributors.get'
 import GovernanceList from './GovernanceList.vue'
 
@@ -32,29 +32,26 @@ const members: GitHubContributor[] = [
   },
 ]
 
-const meta = {
+const meta = preview.meta({
   component: GovernanceList,
   tags: ['autodocs'],
   args: {
     members,
   },
-} satisfies Meta<typeof GovernanceList>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** A single member with a sponsor link. */
-export const SingleMember: Story = {
+export const SingleMember = meta.story({
   args: {
     members: [members[0]!],
   },
-}
+})
 
 /** No members returned — renders an empty grid. */
-export const Empty: Story = {
+export const Empty = meta.story({
   args: {
     members: [],
   },
-}
+})

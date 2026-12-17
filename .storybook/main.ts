@@ -1,6 +1,6 @@
-import type { StorybookConfig } from '@storybook-vue/nuxt'
+import { defineMain } from '@storybook-vue/nuxt/node'
 
-const config = {
+export default defineMain({
   stories: [
     // List welcome first in sidebar
     '../app/storybook/welcome.mdx',
@@ -25,19 +25,4 @@ const config = {
   features: {
     backgrounds: false,
   },
-  async viteFinal(newConfig) {
-    newConfig.plugins ??= []
-
-    newConfig.plugins.push({
-      name: 'ignore-internals',
-      transform(_, id) {
-        if (id.includes('/app/pages/blog/') && id.endsWith('.md')) {
-          return 'export default {}'
-        }
-      },
-    })
-    return newConfig
-  },
-} satisfies StorybookConfig
-
-export default config
+})

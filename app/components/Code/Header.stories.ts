@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import type { PackageFileContentResponse } from '#shared/types/npm-registry'
 import Header from './Header.vue'
 
@@ -27,7 +27,7 @@ const readmeContent: PackageFileContentResponse = {
   },
 }
 
-const meta = {
+const meta = preview.meta({
   component: Header,
   tags: ['autodocs'],
   args: {
@@ -42,53 +42,50 @@ const meta = {
     packageName: 'mock-package',
     version: '1.0.0',
   },
-} satisfies Meta<typeof Header>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Viewing a source file: breadcrumbs plus copy and raw-file actions. */
-export const FileView: Story = {}
+export const FileView = meta.story()
 
 /** Browsing a directory rather than a file — only the layout controls show. */
-export const DirectoryView: Story = {
+export const DirectoryView = meta.story({
   args: {
     isViewingFile: false,
     filePath: null,
     fileContent: null,
   },
-}
+})
 
 /** A markdown file adds the preview / code view-mode toggle. */
-export const MarkdownFile: Story = {
+export const MarkdownFile = meta.story({
   args: {
     filePath: 'README.md',
     fileContent: readmeContent,
   },
-}
+})
 
 /** With lines selected, the copy-permalink button appears. */
-export const WithSelectedLines: Story = {
+export const WithSelectedLines = meta.story({
   args: {
     selectedLines: { start: 1, end: 1 },
   },
-}
+})
 
 /** A binary file hides the text-specific actions. */
-export const BinaryFile: Story = {
+export const BinaryFile = meta.story({
   args: {
     isBinaryFile: true,
     filePath: 'assets/logo.png',
     fileContent: { ...fileContent, path: 'assets/logo.png', content: '' },
   },
-}
+})
 
 /** While loading, the layout toggle is disabled. */
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
     loading: true,
     isViewingFile: false,
     filePath: null,
     fileContent: null,
   },
-}
+})

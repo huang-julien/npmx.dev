@@ -20,13 +20,13 @@ catalogs:
     'msw': '^3.0.0'
 
   storybook:
-    '@storybook-vue/nuxt': '^10.0.0'
-    '@storybook/addon-a11y': '^10.6.0'
-    '@storybook/addon-docs': '^10.6.0'
-    '@storybook/addon-themes': '^10.6.0'
-    'msw-storybook-addon': '^3.0.0'
-    'storybook': '^10.6.0'
-    'storybook-i18n': '^10.1.1'
+    '@storybook-vue/nuxt': '^11.0.0'
+    '@storybook/addon-a11y': '^11.0.3'
+    '@storybook/addon-docs': '^11.0.3'
+    '@storybook/addon-themes': '^11.0.3'
+    'msw-storybook-addon': '^3.0.4'
+    'storybook': '^11.0.3'
+    'storybook-i18n': '^11.0.1'
 
   vite-plus:
     'vite': npm:@voidzero-dev/vite-plus-core@8.3.8001
@@ -78,6 +78,7 @@ packageExtensions:
 
 patchedDependencies:
   '@jsr/deno__doc@0.189.1': patches/@jsr__deno__doc@0.189.1.patch
+  msw-storybook-addon@3.0.4: patches/msw-storybook-addon@3.0.4.patch
 
 savePrefix: ''
 
@@ -95,6 +96,7 @@ peerDependencyRules:
     cac: 7.0.0
     devframe>cac: 6.7.14
     better-sqlite3: 13.0.3
+    'msw-storybook-addon>msw': ^3.0.0
 permissions:
   fast-npm-meta:
     skills: false

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import { ref } from 'vue'
 import PaginationControls from './PaginationControls.vue'
 
-const meta = {
+const meta = preview.meta({
   component: PaginationControls,
   tags: ['autodocs'],
   args: {
@@ -51,24 +51,21 @@ const meta = {
       />
     `,
   }),
-} satisfies Meta<typeof PaginationControls>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Paginated mode with a page-size select, item range and page navigation. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** In table view the mode toggle is hidden — tables always paginate. */
-export const TableView: Story = {
+export const TableView = meta.story({
   args: {
     viewMode: 'table',
   },
-}
+})
 
 /** Few enough items that every page number is shown (no ellipsis). */
-export const FewPages: Story = {
+export const FewPages = meta.story({
   args: {
     totalItems: 60,
   },
-}
+})

@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import { expect, fn, userEvent } from 'storybook/test'
 import Component from './Base.vue'
 
-const meta = {
+const meta = preview.meta({
   component: Component,
   tags: ['autodocs'],
   argTypes: {
@@ -21,12 +21,9 @@ const meta = {
       action: 'blur',
     },
   },
-} satisfies Meta<typeof Component>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Snapshot: Story = {
+export const Snapshot = meta.story({
   render: () => ({
     template: `
       <div style="display: flex; flex-direction: column; gap: 1rem; padding: 1rem;">
@@ -38,9 +35,9 @@ export const Snapshot: Story = {
     `,
     components: { Component },
   }),
-}
+})
 
-export const Event: Story = {
+export const Event = meta.story({
   args: {
     onFocus: fn(),
     onBlur: fn(),
@@ -54,18 +51,18 @@ export const Event: Story = {
     await userEvent.tab()
     await expect(args.onBlur).toHaveBeenCalled()
   },
-}
+})
 
-export const Disable: Story = {
+export const Disable = meta.story({
   args: { disabled: true },
   play: async ({ canvas }) => {
     const input = canvas.getByRole('textbox')
 
     await expect(input).toBeDisabled()
   },
-}
+})
 
-export const NoCorrect: Story = {
+export const NoCorrect = meta.story({
   args: {
     noCorrect: true,
   },
@@ -77,4 +74,4 @@ export const NoCorrect: Story = {
     await expect(input).toHaveAttribute('autocomplete', 'off')
     await expect(input).toHaveAttribute('spellcheck', 'false')
   },
-}
+})

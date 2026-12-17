@@ -1,10 +1,13 @@
-import type { Preview } from '@storybook-vue/nuxt'
-import { withThemeByDataAttribute } from '@storybook/addon-themes'
+import { definePreview } from '@storybook-vue/nuxt'
+import addonA11y from '@storybook/addon-a11y'
+import addonDocs from '@storybook/addon-docs'
+import addonThemes, { withThemeByDataAttribute } from '@storybook/addon-themes'
+import addonMsw from 'msw-storybook-addon'
+import addonI18n from 'storybook-i18n'
 import { addons } from 'storybook/preview-api'
 import { currentLocales } from '../config/i18n'
 import { fn } from 'storybook/test'
 import { ACCENT_COLORS } from '../shared/utils/constants'
-import { mswLoader } from 'msw-storybook-addon/csf3'
 
 import npmxDark from './theme'
 
@@ -17,7 +20,8 @@ addons.getChannel().on('LOCALE_CHANGED', (newLocale: string) => {
   currentI18nInstance?.setLocale(newLocale)
 })
 
-const preview: Preview = {
+export default definePreview({
+  addons: [addonA11y(), addonDocs(), addonThemes(), addonI18n(), addonMsw()],
   parameters: {
     controls: {
       matchers: {
@@ -33,7 +37,7 @@ const preview: Preview = {
     locale: 'en-US',
     locales: currentLocales.reduce(
       (acc, locale) => {
-        acc[locale.code] = locale.name
+        acc[locale.code] = locale.name ?? locale.code
         return acc
       },
       {} as Record<string, string>,
@@ -98,7 +102,4 @@ const preview: Preview = {
       }
     },
   ],
-  loaders: [mswLoader()],
-}
-
-export default preview
+})

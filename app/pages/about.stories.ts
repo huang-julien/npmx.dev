@@ -1,9 +1,9 @@
 import About from './about.vue'
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import { pageDecorator } from '../../.storybook/decorators'
 import { contributorsHandler } from '../storybook/mocks/handlers'
 
-const meta = {
+const meta = preview.meta({
   component: About,
 
   beforeEach({ msw }) {
@@ -15,13 +15,10 @@ const meta = {
   },
 
   decorators: [pageDecorator],
-} satisfies Meta<typeof About>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** `/api/contributors` is intercepted by MSW so both governance members and community contributors sections are populated. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** Contributors section is hidden with no API response. */
-export const WithoutContributors: Story = {}
+export const WithoutContributors = meta.story()

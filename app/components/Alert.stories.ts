@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import Alert from './Alert.vue'
 
-const meta = {
+const meta = preview.meta({
   component: Alert,
   tags: ['autodocs'],
   argTypes: {
@@ -15,27 +15,24 @@ const meta = {
     title: 'Heads up',
     default: 'Something you might want to know about this package.',
   },
-} satisfies Meta<typeof Alert>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Non-critical notice, announced politely via `role="status"`. */
-export const Warning: Story = {}
+export const Warning = meta.story()
 
 /** Critical notice, announced assertively via `role="alert"`. */
-export const Error: Story = {
+export const Error = meta.story({
   args: {
     variant: 'error',
     title: 'Something went wrong',
     default: 'We could not load this data. Please try again.',
   },
-}
+})
 
 /** The title is optional — the body slot renders on its own. */
-export const WithoutTitle: Story = {
+export const WithoutTitle = meta.story({
   args: {
     title: undefined,
     default: 'A short message with no heading.',
   },
-}
+})

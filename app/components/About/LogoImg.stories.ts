@@ -1,28 +1,25 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import LogoImg from './LogoImg.vue'
 import LogoVercel from '~/assets/logos/sponsors/vercel.svg'
 import LogoVercelLight from '~/assets/logos/sponsors/vercel-light.svg'
 import LogoNuxt from '~/assets/logos/oss-partners/nuxt.svg'
 
-const meta = {
+const meta = preview.meta({
   component: LogoImg,
   tags: ['autodocs'],
   decorators: [() => ({ template: '<div style="height: 36px; width: 160px;"><story /></div>' })],
-} satisfies Meta<typeof LogoImg>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** A single logo used regardless of theme. */
-export const SingleSource: Story = {
+export const SingleSource = meta.story({
   args: {
     src: LogoNuxt,
     alt: 'Nuxt',
   },
-}
+})
 
 /** Separate assets swapped between dark and light themes. */
-export const DarkAndLight: Story = {
+export const DarkAndLight = meta.story({
   args: {
     src: {
       dark: LogoVercel,
@@ -30,13 +27,13 @@ export const DarkAndLight: Story = {
     },
     alt: 'Vercel',
   },
-}
+})
 
 /**
  * A dark-only asset with `light: 'auto'` — grayscaled and inverted in light
  * mode so a single logo works on both backgrounds.
  */
-export const AutoInvert: Story = {
+export const AutoInvert = meta.story({
   args: {
     src: {
       dark: LogoNuxt,
@@ -44,4 +41,4 @@ export const AutoInvert: Story = {
     },
     alt: 'Nuxt',
   },
-}
+})

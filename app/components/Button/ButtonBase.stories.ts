@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import ButtonBase from './Base.vue'
 
-const meta = {
+const meta = preview.meta({
   component: ButtonBase,
   parameters: {
     docs: {
@@ -13,18 +13,15 @@ const meta = {
     },
   },
   tags: ['autodocs'],
-} satisfies Meta<typeof ButtonBase>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     default: 'Button Text',
   },
-}
+})
 
-export const Primary: Story = {
+export const Primary = meta.story({
   args: {
     variant: 'primary',
   },
@@ -35,9 +32,9 @@ export const Primary: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("nav.settings") }}</ButtonBase>`,
   }),
-}
+})
 
-export const Secondary: Story = {
+export const Secondary = meta.story({
   args: {
     variant: 'secondary',
   },
@@ -48,9 +45,9 @@ export const Secondary: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("nav.settings") }}</ButtonBase>`,
   }),
-}
+})
 
-export const Small: Story = {
+export const Small = meta.story({
   args: {
     size: 'sm',
   },
@@ -61,9 +58,9 @@ export const Small: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("nav.settings") }}</ButtonBase>`,
   }),
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
   },
@@ -74,9 +71,9 @@ export const Disabled: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("nav.settings") }}</ButtonBase>`,
   }),
-}
+})
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     classicon: 'i-lucide:search',
   },
@@ -87,9 +84,9 @@ export const WithIcon: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("search.button") }}</ButtonBase>`,
   }),
-}
+})
 
-export const WithKeyboardShortcut: Story = {
+export const WithKeyboardShortcut = meta.story({
   args: {
     ariaKeyshortcuts: '/',
   },
@@ -100,9 +97,9 @@ export const WithKeyboardShortcut: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("search.button") }}</ButtonBase>`,
   }),
-}
+})
 
-export const Block: Story = {
+export const Block = meta.story({
   args: {
     block: true,
   },
@@ -113,4 +110,4 @@ export const Block: Story = {
     },
     template: `<ButtonBase v-bind="args">{{ $t("nav.settings") }}</ButtonBase>`,
   }),
-}
+})

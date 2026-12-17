@@ -1,81 +1,78 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import LinkBase from './Base.vue'
 
-const meta = {
+const meta = preview.meta({
   component: LinkBase,
   tags: ['autodocs'],
   args: {
     to: '/',
   },
-} satisfies Meta<typeof LinkBase>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
   args: {
     default: 'Click me',
   },
-}
+})
 
-export const ExternalLink: Story = {
+export const ExternalLink = meta.story({
   args: {
     to: 'https://example.com',
     default: 'External Link',
   },
-}
+})
 
-export const AnchorLink: Story = {
+export const AnchorLink = meta.story({
   args: {
     to: '#section',
     default: 'Anchor Link',
   },
-}
+})
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
   args: {
     classicon: 'i-lucide:check',
     default: 'Verified',
   },
-}
+})
 
-export const NoUnderline: Story = {
+export const NoUnderline = meta.story({
   args: {
     noUnderline: true,
     default: 'Link without underline',
   },
-}
+})
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
   args: {
     disabled: true,
     default: 'Disabled Link',
   },
-}
+})
 
-export const ButtonPrimary: Story = {
+export const ButtonPrimary = meta.story({
   args: {
     variant: 'button-primary',
     default: 'Primary Button',
   },
-}
+})
 
-export const ButtonSecondary: Story = {
+export const ButtonSecondary = meta.story({
   args: {
     variant: 'button-secondary',
     default: 'Secondary Button',
   },
-}
+})
 
-export const SmallButton: Story = {
+export const SmallButton = meta.story({
   args: {
     variant: 'button-primary',
     size: 'sm',
     default: 'Small Button',
   },
-}
+})
 
-export const WithIconButton: Story = {
+export const WithIconButton = meta.story({
   args: {
     variant: 'button-primary',
     classicon: 'i-lucide:copy',
@@ -87,9 +84,9 @@ export const WithIconButton: Story = {
     },
     template: `<LinkBase v-bind="args">{{ $t("package.readme.copy_as_markdown") }}</LinkBase>`,
   }),
-}
+})
 
-export const WithKeyboardShortcut: Story = {
+export const WithKeyboardShortcut = meta.story({
   args: {
     variant: 'button-secondary',
     ariaKeyshortcuts: 's',
@@ -101,25 +98,25 @@ export const WithKeyboardShortcut: Story = {
     },
     template: `<LinkBase v-bind="args">{{ $t("search.button") }}</LinkBase>`,
   }),
-}
+})
 
-export const BlockLink: Story = {
+export const BlockLink = meta.story({
   args: {
     variant: 'button-primary',
     block: true,
     default: 'Full Width Button',
   },
-}
+})
 
-export const DisabledButton: Story = {
+export const DisabledButton = meta.story({
   args: {
     variant: 'button-primary',
     disabled: true,
     default: 'Disabled Button',
   },
-}
+})
 
-export const Snapshot: Story = {
+export const Snapshot = meta.story({
   render: () => ({
     template: `
       <div style="display: flex; flex-direction: column; gap: 1rem; padding: 1rem;">
@@ -145,4 +142,4 @@ export const Snapshot: Story = {
     `,
     components: { LinkBase },
   }),
-}
+})

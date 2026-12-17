@@ -1,0 +1,16 @@
+diff --git a/build/addon-CCr3p48X.mjs b/build/addon-CCr3p48X.mjs
+index 862de568001089b6e5808d6ee10d652c9173ff63..58e22665f135fe1a827a9c7522403eee7ad90567 100644
+--- a/build/addon-CCr3p48X.mjs
++++ b/build/addon-CCr3p48X.mjs
+@@ -19,8 +19,9 @@ let mswInstance;
+ function createPreviewAnnotations(setup = defaultSetup) {
+ 	return { async beforeEach(context) {
+ 		if (context.msw != null) return;
+-		if (mswInstance == null) mswInstance = await setup();
+-		context.msw = mswInstance;
++		// Docs pages run every story's beforeEach at once: share one start
++		mswInstance ??= setup();
++		context.msw = await mswInstance;
+ 		return () => {
+ 			context.msw?.resetHandlers();
+ 		};

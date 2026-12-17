@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import type { PackageFileTree } from '#shared/types/npm-registry'
 import FileTree from './FileTree.vue'
 
@@ -34,7 +34,7 @@ const baseRoute = {
   params: { org: undefined, packageName: 'mock-package', version: '1.0.0' },
 }
 
-const meta = {
+const meta = preview.meta({
   component: FileTree,
   tags: ['autodocs'],
   args: {
@@ -46,21 +46,18 @@ const meta = {
   decorators: [
     () => ({ template: '<div class="w-72 border border-border bg-bg-subtle"><story /></div>' }),
   ],
-} satisfies Meta<typeof FileTree>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Collapsed tree with nothing selected. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /**
  * With a file selected, its ancestor directories auto-expand and the active
  * file is highlighted.
  */
-export const WithSelectedFile: Story = {
+export const WithSelectedFile = meta.story({
   args: {
     baseUrl: 'mock-package-selected@1.0.0',
     currentPath: 'src/utils/format.ts',
   },
-}
+})

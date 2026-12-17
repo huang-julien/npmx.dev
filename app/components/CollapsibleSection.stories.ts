@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import CollapsibleSection from './CollapsibleSection.vue'
 
-const meta = {
+const meta = preview.meta({
   component: CollapsibleSection,
   tags: ['autodocs'],
   args: {
@@ -23,32 +23,29 @@ const meta = {
       </CollapsibleSection>
     `,
   }),
-} satisfies Meta<typeof CollapsibleSection>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Expanded section with a heading, anchor link and collapse toggle. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** A secondary line of context beneath the title. */
-export const WithSubtitle: Story = {
+export const WithSubtitle = meta.story({
   args: {
     id: 'demo-section-subtitle',
     subtitle: '3 direct dependencies',
   },
-}
+})
 
 /** Spinner in place of the chevron while content is being fetched. */
-export const Loading: Story = {
+export const Loading = meta.story({
   args: {
     id: 'demo-section-loading',
     isLoading: true,
   },
-}
+})
 
 /** The `actions` slot renders controls on the right of the header. */
-export const WithActions: Story = {
+export const WithActions = meta.story({
   render: args => ({
     components: { CollapsibleSection },
     setup() {
@@ -66,4 +63,4 @@ export const WithActions: Story = {
   args: {
     id: 'demo-section-actions',
   },
-}
+})

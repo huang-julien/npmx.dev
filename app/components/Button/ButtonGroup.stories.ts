@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import ButtonBase from './Base.vue'
 import ButtonGroup from './Group.vue'
 
-const meta = {
+const meta = preview.meta({
   component: ButtonGroup,
   parameters: {
     docs: {
@@ -18,12 +18,9 @@ const meta = {
     },
   },
   tags: ['autodocs'],
-} satisfies Meta<typeof ButtonGroup>
+})
 
-export default meta
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     docs: {
       source: {
@@ -49,9 +46,9 @@ export const Default: Story = {
       </ButtonGroup>
     `,
   }),
-}
+})
 
-export const WithVariants: Story = {
+export const WithVariants = meta.story({
   parameters: {
     docs: {
       source: {
@@ -77,9 +74,9 @@ export const WithVariants: Story = {
       </ButtonGroup>
     `,
   }),
-}
+})
 
-export const WithIcons: Story = {
+export const WithIcons = meta.story({
   parameters: {
     docs: {
       source: {
@@ -103,4 +100,4 @@ export const WithIcons: Story = {
       </ButtonGroup>
     `,
   }),
-}
+})

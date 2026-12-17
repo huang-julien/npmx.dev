@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import BaseCard from './BaseCard.vue'
 
-const meta = {
+const meta = preview.meta({
   component: BaseCard,
   tags: ['autodocs'],
   render: args => ({
@@ -18,24 +18,21 @@ const meta = {
       </div>
     `,
   }),
-} satisfies Meta<typeof BaseCard>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Default card used across search results and listings. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** Highlighted state for the result that exactly matches the query. */
-export const ExactMatch: Story = {
+export const ExactMatch = meta.story({
   args: {
     isExactMatch: true,
   },
-}
+})
 
 /** Keyboard/pointer selection state. */
-export const Selected: Story = {
+export const Selected = meta.story({
   args: {
     selected: true,
   },
-}
+})

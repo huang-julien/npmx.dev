@@ -1,17 +1,13 @@
 import Sponsors from './sponsors.vue'
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import { pageDecorator } from '../../.storybook/decorators'
 
-const meta = {
+const meta = preview.meta({
   component: Sponsors,
   parameters: {
     layout: 'fullscreen',
   },
   decorators: [pageDecorator],
-} satisfies Meta<typeof Sponsors>
+})
 
-export default meta
-
-type Story = StoryObj<typeof meta>
-
-export const Default: Story = {}
+export const Default = meta.story()

@@ -1,74 +1,71 @@
 import Error from './error.vue'
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../.storybook/preview'
 import type { NuxtError } from '#app'
 
-const meta = {
+const meta = preview.meta({
   title: 'pages/error',
   component: Error,
   parameters: {
     layout: 'fullscreen',
   },
-} satisfies Meta<typeof Error>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Package, org, or page not found. */
-export const NotFound: Story = {
+export const NotFound = meta.story({
   args: {
     error: {
       status: 404,
     } as NuxtError,
   },
-}
+})
 
 /** Unauthorized access - shown when authentication is required. */
-export const Unauthorized: Story = {
+export const Unauthorized = meta.story({
   args: {
     error: {
       status: 401,
     } as NuxtError,
   },
-}
+})
 
 /** Generic server error with default message. */
-export const ServerError: Story = {
+export const ServerError = meta.story({
   args: {
     error: {
       status: 500,
     } as NuxtError,
   },
-}
+})
 
 /** Service unavailable - occurs when external services (jsDelivr, npm registry) fail. */
-export const ServiceUnavailable: Story = {
+export const ServiceUnavailable = meta.story({
   args: {
     error: {
       status: 503,
     } as NuxtError,
   },
-}
+})
 
-export const Teapot: Story = {
+export const Teapot = meta.story({
   args: {
     error: {
       status: 418,
     } as NuxtError,
   },
-}
+})
 
 /** Error with a message. */
-export const WithMessage: Story = {
+export const WithMessage = meta.story({
   args: {
     error: {
       status: 404,
       message: 'The page you are looking for does not exist.',
     } as NuxtError,
   },
-}
+})
 
 /** Error with a detailed message to test text wrapping and layout. */
-export const LongMessage: Story = {
+export const LongMessage = meta.story({
   args: {
     error: {
       status: 500,
@@ -76,4 +73,4 @@ export const LongMessage: Story = {
         'Internal server error. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean tristique ex ac nisi dapibus maximus. Curabitur feugiat lorem eros, sed eleifend purus facilisis at.',
     } as NuxtError,
   },
-}
+})

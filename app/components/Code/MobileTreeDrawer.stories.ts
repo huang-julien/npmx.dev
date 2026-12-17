@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import type { PackageFileTree } from '#shared/types/npm-registry'
 import MobileTreeDrawer from './MobileTreeDrawer.vue'
 
@@ -27,7 +27,7 @@ const baseRoute = {
   params: { org: undefined, packageName: 'mock-package', version: '1.0.0' },
 }
 
-const meta = {
+const meta = preview.meta({
   component: MobileTreeDrawer,
   tags: ['autodocs'],
   args: {
@@ -36,16 +36,13 @@ const meta = {
     baseUrl: 'mock-package@1.0.0',
     baseRoute,
   },
-} satisfies Meta<typeof MobileTreeDrawer>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /**
  * Slide-in file tree for small screens. The drawer is hidden at `md` and wider,
  * so view this story in a narrow viewport. Use the button to toggle it open.
  */
-export const Default: Story = {
+export const Default = meta.story({
   render: args => ({
     components: { MobileTreeDrawer },
     setup() {
@@ -66,4 +63,4 @@ export const Default: Story = {
       </div>
     `,
   }),
-}
+})

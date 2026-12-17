@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../../.storybook/preview'
 import type { PackageFileTree } from '#shared/types/npm-registry'
 import DirectoryListing from './DirectoryListing.vue'
 
@@ -34,7 +34,7 @@ const baseRoute = {
   params: { org: undefined, packageName: 'mock-package', version: '1.0.0' },
 }
 
-const meta = {
+const meta = preview.meta({
   component: DirectoryListing,
   tags: ['autodocs'],
   args: {
@@ -43,24 +43,21 @@ const meta = {
     baseUrl: 'mock-package@1.0.0',
     baseRoute,
   },
-} satisfies Meta<typeof DirectoryListing>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Package root. `dist` is flagged as possibly-unnecessary content. */
-export const Root: Story = {}
+export const Root = meta.story()
 
 /** A nested directory, showing the `..` parent link at the top. */
-export const Nested: Story = {
+export const Nested = meta.story({
   args: {
     currentPath: 'src',
   },
-}
+})
 
 /** A path with no contents renders the empty state. */
-export const Empty: Story = {
+export const Empty = meta.story({
   args: {
     currentPath: 'does-not-exist',
   },
-}
+})

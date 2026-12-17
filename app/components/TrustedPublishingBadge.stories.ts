@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import TrustedPublishingBadge from './TrustedPublishingBadge.vue'
 
-const meta = {
+const meta = preview.meta({
   component: TrustedPublishingBadge,
   tags: ['autodocs'],
   argTypes: {
@@ -13,38 +13,35 @@ const meta = {
   args: {
     provider: 'github',
   },
-} satisfies Meta<typeof TrustedPublishingBadge>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Links to the npm trusted publishing docs. */
-export const Default: Story = {}
+export const Default = meta.story()
 
 /** Icon-only variant for tight spaces, as used on search result cards. */
-export const Compact: Story = {
+export const Compact = meta.story({
   args: {
     compact: true,
   },
-}
+})
 
 /** Published from GitLab CI rather than GitHub Actions. */
-export const GitLab: Story = {
+export const GitLab = meta.story({
   args: {
     provider: 'gitlab',
   },
-}
+})
 
 /** Rendered as static text (no link) when `linked` is false. */
-export const NotLinked: Story = {
+export const NotLinked = meta.story({
   args: {
     linked: false,
   },
-}
+})
 
 /** Without a provider, it shows a generic title. */
-export const NoProvider: Story = {
+export const NoProvider = meta.story({
   args: {
     provider: undefined,
   },
-}
+})

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from '@storybook-vue/nuxt'
+import preview from '../../.storybook/preview'
 import ProgressBar from './ProgressBar.vue'
 
-const meta = {
+const meta = preview.meta({
   component: ProgressBar,
   tags: ['autodocs'],
   argTypes: {
@@ -14,27 +14,24 @@ const meta = {
     label: 'Completion',
   },
   decorators: [() => ({ template: '<div class="flex w-80"><story /></div>' })],
-} satisfies Meta<typeof ProgressBar>
-
-export default meta
-type Story = StoryObj<typeof meta>
+})
 
 /** Colour shifts with the value: red → orange → green as it fills. */
-export const Default: Story = {}
+export const Default = meta.story()
 
-export const Low: Story = {
+export const Low = meta.story({
   args: { val: 30 },
-}
+})
 
-export const Medium: Story = {
+export const Medium = meta.story({
   args: { val: 68 },
-}
+})
 
-export const High: Story = {
+export const High = meta.story({
   args: { val: 95 },
-}
+})
 
 /** A full bar (100%) gets the strongest "complete" colour. */
-export const Complete: Story = {
+export const Complete = meta.story({
   args: { val: 100 },
-}
+})
